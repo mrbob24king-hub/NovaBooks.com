@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaBooks Workspace</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800;900&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- PDF.js Core Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+
+    <div class="background-matrix">
+        <div class="plasma-orb position-alpha"></div>
+        <div class="plasma-orb position-beta"></div>
+    </div>
+
+    <nav class="glass-header">
+        <div class="header-wrapper">
+            <div class="brand-identity">
+                <i class="fa-solid fa-book-open-reader brand-glow"></i>
+                <span>NOVA<span class="brand-sub">BOOKS</span></span>
+            </div>
+            <button id="theme-toggle" class="action-circle-btn" aria-label="Toggle Theme UI">
+                <i class="fa-solid fa-circle-half-stroke"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="viewport-workspace">
+        <section class="ingest-hero">
+            <h1 class="hero-title">Local <span class="text-gradient">Reading Dock</span></h1>
+            <p class="hero-desc">Drop your PDF file below to mount it into the vocal synthesis engine.</p>
+            
+            <div class="control-hub-stack">
+                <!-- Local Drop Zone for PDFs -->
+                <div class="local-drop-zone" id="drop-zone-trigger">
+                    <label for="local-file-loader" class="drop-zone-label">
+                        <i class="fa-solid fa-file-pdf drop-icon"></i>
+                        <span>Click or Drag PDF File Here</span>
+                    </label>
+                    <input type="file" id="local-file-loader" accept="application/pdf,.pdf">
+                </div>
+            </div>
+
+            <div id="runtime-error-logger" class="dynamic-alert-box hidden"></div>
+        </section>
+
+        <section id="workspace-grid" class="workspace-layout hidden">
+            <!-- Left Panel: Synthesis Controls -->
+            <aside class="glass-card telemetry-deck">
+                <h2 class="section-tag"><i class="fa-solid fa-sliders"></i> Voice Control</h2>
+                <hr class="panel-break">
+                
+                <div class="setting-item">
+                    <label for="voice-engine-select">Narrator Profile</label>
+                    <div class="custom-select-element">
+                        <select id="voice-engine-select">
+                            <option value="">Loading system voices...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="slider-meta">
+                        <label for="narrator-speed-slider">Speed</label>
+                        <span id="speed-indicator-lbl">1.0x</span>
+                    </div>
+                    <input type="range" id="narrator-speed-slider" min="0.5" max="2.0" step="0.1" value="1.0">
+                </div>
+
+                <div class="media-control-row">
+                    <button id="audio-play-btn" class="media-trigger primary-play" disabled>
+                        <i class="fa-solid fa-play"></i> <span>Play</span>
+                    </button>
+                    <button id="audio-pause-btn" class="media-trigger secondary-pause" disabled>
+                        <i class="fa-solid fa-pause"></i> <span>Pause</span>
+                    </button>
+                    <button id="audio-stop-btn" class="media-trigger alert-stop" disabled>
+                        <i class="fa-solid fa-stop"></i> <span>Stop</span>
+                    </button>
+                </div>
+
+                <div class="terminal-feed">
+                    <div class="feed-header">
+                        <span class="pulse-node-group">
+                            <span class="status-node-dot"></span> 
+                            <span>Extracted Text</span>
+                        </span>
+                    </div>
+                    <div class="feed-body">
+                        <p id="terminal-text-view">Waiting for file to load...</p>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Right Panel: PDF Viewer -->
+            <div class="canvas-viewport-bay">
+                <div class="glass-card hardware-canvas-frame">
+                    <div id="viewport-spinner" class="spinner-shroud hidden">
+                        <div class="kinetic-loader"></div>
+                        <span>Processing Document...</span>
+                    </div>
+                    <div id="canvas-constraint-box" class="canvas-scaler-wrapper">
+                        <canvas id="pdf-primary-canvas"></canvas>
+                    </div>
+                </div>
+
+                <div class="glass-card lower-navigation-bar">
+                    <button id="prev-page-trigger" class="nav-arrow-btn" disabled>
+                        <i class="fa-solid fa-chevron-left"></i> Prev
+                    </button>
+                    
+                    <div class="page-state-counter">
+                        <span class="lbl-dim">PAGE</span>
+                        <span id="ui-current-page" class="lbl-focus">0</span>
+                        <span class="lbl-dim">/</span>
+                        <span id="ui-total-pages" class="lbl-dim">0</span>
+                    </div>
+
+                    <button id="next-page-trigger" class="nav-arrow-btn" disabled>
+                        Next <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
